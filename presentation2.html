@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicting Parking Lot Revenue: A Bayesian Approach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            visibility: hidden;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+        .nav-button {
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .nav-button:hover {
+            transform: scale(1.1);
+        }
+        .hierarchy-box {
+            border: 2px solid #38bdf8; /* sky-500 */
+            background-color: #0f172a; /* slate-900 */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-200">
+
+    <main id="presentation-container">
+        <section class="slide active">
+            <div class="slide-content text-center">
+                <img src="1636967463471.jpg" alt="Eden Technologies Logo" class="mx-auto mb-8 w-64">
+                <h1 class="text-6xl md:text-7xl font-black text-sky-400 tracking-tight">Predicting New Parking Lot Revenue</h1>
+                <h2 class="mt-4 text-3xl md:text-4xl font-bold text-white">A Bayesian Approach</h2>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">The Challenge: Investing Smart</h2>
+                <div class="text-left text-xl md:text-2xl space-y-6">
+                    <p><strong class="text-white">Where should we build our next parking lot?</strong> We need to accurately estimate the potential annual revenue of new, candidate locations.</p>
+                    <div class="bg-slate-800 p-6 rounded-lg">
+                        <h3 class="font-bold text-2xl text-sky-400 mb-2">Our Goal:</h3>
+                        <p>To build a predictive model that provides not just a single revenue estimate, but a <strong class="text-white">probable range of outcomes</strong>, enabling better, data-driven investment decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">Why a More Advanced Model is Needed</h2>
+                <p class="text-xl md:text-2xl mb-6">A simple model might tell us: "This location will make $150,000."</p>
+                <p class="text-xl font-bold mb-8">This leaves critical questions unanswered:</p>
+                <ul class="text-left text-lg md:text-xl list-disc list-inside space-y-4 max-w-4xl mx-auto">
+                    <li><strong class="text-sky-300">How certain are we?</strong> Is that $150,000 ± $10,000 or $150,000 ± $75,000? The risk profile is completely different.</li>
+                    <li><strong class="text-sky-300">How do we use sparse data?</strong> How do we bridge the gap between surveyor car counts and years of revenue data?</li>
+                    <li><strong class="text-sky-300">Are all lots the same?</strong> The model needs to understand underlying patterns between different types of lots (e.g., commercial vs. residential).</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">Proposed Solution: Hierarchical Bayesian Regression</h2>
+                <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto">This powerful method models our data on multiple levels, allowing information to be shared intelligently across all locations.</p>
+                <div class="mt-4 p-4 rounded-lg bg-slate-800 max-w-3xl mx-auto">
+                    <div class="hierarchy-box p-4 rounded-lg">
+                        <p class="font-bold text-lg text-white">Top Level (City-Wide Patterns)</p>
+                        <div class="hierarchy-box mt-4 p-4 rounded-lg">
+                            <p class="font-bold text-md text-white">Mid Level (Discovered Lot Groups)</p>
+                            <div class="flex justify-around mt-4 gap-2">
+                                <div class="hierarchy-box flex-1 p-2 rounded-lg text-sm">Group A<br/>(e.g., Commercial)</div>
+                                <div class="hierarchy-box flex-1 p-2 rounded-lg text-sm">Group B<br/>(e.g., Residential)</div>
+                                <div class="hierarchy-box flex-1 p-2 rounded-lg text-sm">Group C<br/>(e.g., Events)</div>
+                            </div>
+                            <div class="flex justify-around mt-4 text-xs">
+                                <p>Lot 1, Lot 5...</p>
+                                <p>Lot 2, Lot 8...</p>
+                                <p>Lot 3, Lot 4...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-8 text-xl">A new location can "borrow statistical strength" from the groups it most resembles.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">From a Single Guess to a Full Picture</h2>
+                <p class="text-xl md:text-2xl mb-8">Traditional models give a <strong class="text-white">point estimate</strong>. Our Bayesian model gives a <strong class="text-white">full probability distribution.</strong></p>
+                <div class="bg-slate-800 p-6 rounded-lg max-w-2xl mx-auto">
+                    <h3 class="text-3xl font-bold text-white mb-4">This gives us a <span class="text-sky-400">95% Credible Interval</span>.</h3>
+                    <svg viewBox="0 0 300 120" class="mx-auto" aria-labelledby="chartTitle chartDesc">
+                        <title id="chartTitle">Bell Curve Diagram</title>
+                        <desc id="chartDesc">A bell curve showing the 95% credible interval for a revenue prediction, highlighting the most likely range of outcomes.</desc>
+                        <path d="M 10 100 C 50 100, 50 10, 150 10 C 250 10, 250 100, 290 100" stroke="#38bdf8" stroke-width="3" fill="none" />
+                        <path d="M 50 100 V 57.5" stroke="#f87171" stroke-width="2" stroke-dasharray="4"/>
+                        <path d="M 250 100 V 57.5" stroke="#f87171" stroke-width="2" stroke-dasharray="4"/>
+                        <path d="M 150 100 V 10" stroke="#f87171" stroke-width="2" stroke-dasharray="4"/>
+                        <rect x="50" y="80" width="200" height="20" fill="#38bdf8" fill-opacity="0.2"/>
+                        <text x="150" y="98" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">95% Credible Interval</text>
+                        <text x="150" y="115" text-anchor="middle" fill="#e2e8f0" font-size="10">Most Likely Range of Revenue</text>
+                        <text x="150" y="45" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">Point Estimate</text>
+                    </svg>
+                </div>
+                 <p class="mt-8 text-xl md:text-2xl">Instead of "What will it make?", we can ask, <strong class="text-white">"What is the range of likely outcomes?"</strong></p>
+            </div>
+        </section>
+        
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">Why Credible Intervals Matter for Business</h2>
+                <p class="text-xl md:text-2xl mb-6">Let's compare two potential new locations:</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full max-w-4xl mx-auto text-lg border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800">
+                                <th class="border border-slate-600 p-3 text-left">Location</th>
+                                <th class="border border-slate-600 p-3">Point Estimate</th>
+                                <th class="border border-slate-600 p-3 text-sky-400 font-bold">95% Credible Interval</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-slate-700">
+                                <td class="border border-slate-600 p-3 font-bold text-left">Location A</td>
+                                <td class="border border-slate-600 p-3">$210,000</td>
+                                <td class="border border-slate-600 p-3 font-bold text-green-400">($195,000 to $225,000)</td>
+                            </tr>
+                            <tr class="bg-slate-700">
+                                <td class="border border-slate-600 p-3 font-bold text-left">Location B</td>
+                                <td class="border border-slate-600 p-3">$225,000</td>
+                                <td class="border border-slate-600 p-3 font-bold text-amber-400">($160,000 to $290,000)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-8 text-xl max-w-4xl mx-auto text-left space-y-4">
+                    <p>➡️ <strong class="text-white">Location B</strong> has a higher single estimate, but carries far more <strong class="text-amber-400">uncertainty and risk.</strong></p>
+                    <p>➡️ <strong class="text-white">Location A</strong> is a much <strong class="text-green-400">safer bet</strong> with a narrow, predictable range.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">Other Key Benefits of This Approach</h2>
+                 <ol class="text-left text-lg md:text-xl list-decimal list-inside space-y-4 max-w-4xl mx-auto">
+                    <li class="pl-4"><strong class="text-sky-300">Handles Sparse Data Intelligently:</strong> Excels at making predictions for new locations using limited surveyor data by learning from existing, data-rich lots.</li>
+                    <li class="pl-4"><strong class="text-sky-300">Quantifies Uncertainty:</strong> Every prediction comes with a mathematically-grounded level of uncertainty for a more honest and complete picture.</li>
+                    <li class="pl-4"><strong class="text-sky-300">Future-Proof & Adaptable:</strong> The model can be easily updated with new data, becoming progressively more accurate over time.</li>
+                    <li class="pl-4"><strong class="text-sky-300">Provides Deeper Insights:</strong> We can analyze the "groups" the model learns to understand what makes a location profitable.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">The Project Plan</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto text-left">
+                    <div class="bg-slate-800 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-sky-400">1. Data Consolidation</h3>
+                        <p class="mt-2 text-lg">Aggregate existing lot data and process new surveyor data.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-sky-400">2. Model Development</h3>
+                        <p class="mt-2 text-lg">Construct and train the Hierarchical Bayesian model.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-sky-400">3. Validation & Interpretation</h3>
+                        <p class="mt-2 text-lg">Rigorously test accuracy and interpret the results for business insights.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-sky-400">4. Prediction & Delivery</h3>
+                        <p class="mt-2 text-lg">Generate final predictions and deliver a decision-support tool.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-sky-400 mb-8">A Smarter Path Forward</h2>
+                <p class="text-2xl mb-8">By adopting this approach, we move from simple predictions to a sophisticated <strong class="text-white">risk assessment tool.</strong></p>
+                <div class="bg-slate-800 p-8 rounded-lg max-w-3xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-4 text-sky-400">This will empower us to:</h3>
+                    <ul class="text-xl space-y-3 text-left list-disc list-inside">
+                        <li>Make more confident, data-driven expansion choices.</li>
+                        <li>Better understand the risk profile of each potential investment.</li>
+                        <li>Maximize return and build a more profitable parking network.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 p-4 flex justify-between items-center bg-slate-900 bg-opacity-50">
+        <div class="text-lg font-bold">Predicting Parking Revenue</div>
+        <div class="flex items-center gap-4">
+            <button id="prevBtn" class="nav-button bg-sky-500 text-white rounded-full p-2 w-12 h-12 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div id="slide-counter" class="text-lg font-mono">1 / 9</div>
+            <button id="nextBtn" class="nav-button bg-sky-500 text-white rounded-full p-2 w-12 h-12 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                // Bounds check
+                if (index >= slides.length) {
+                    index = 0;
+                }
+                if (index < 0) {
+                    index = slides.length - 1;
+                }
+
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                currentSlide = index;
+                slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight' || event.key === ' ') {
+                    nextSlide();
+                } else if (event.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+
+            // Initial setup
+            showSlide(0);
+        });
+    </script>
+
+</body>
+</html>
